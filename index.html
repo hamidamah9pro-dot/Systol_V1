@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Système Solaire</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Raleway:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c9a84c;
+            --gold-light: #f0d080;
+            --dark: #060b14;
+            --dark-mid: #0d1b2e;
+            --text: #e8e0d0;
+            --text-dim: #9090a0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--dark);
+            color: var(--text);
+            font-family: 'Raleway', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* ── SCROLLBAR ── */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--dark); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+        /* ── NAVBAR ── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            background: rgba(6,11,20,0.85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(201,168,76,0.2);
+            padding: 0 5%;
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .nav-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            background: none;
+            border: none;
+        }
+        .hamburger span {
+            display: block;
+            width: 24px; height: 2px;
+            background: var(--gold);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+        .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+        .hamburger.open span:nth-child(2) { opacity: 0; }
+        .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 6px 10px;
+            border-radius: 4px;
+            transition: color 0.3s, background 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--gold);
+            background: rgba(201,168,76,0.08);
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 5% 60px;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(30,60,100,0.3) 0%, transparent 70%),
+                        var(--dark);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('bg.jpeg') center/cover no-repeat;
+            opacity: 0.12;
+            pointer-events: none;
+        }
+
+        .stars {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .star {
+            position: absolute;
+            border-radius: 50%;
+            background: white;
+            animation: twinkle var(--d, 3s) ease-in-out infinite;
+            opacity: var(--o, 0.5);
+        }
+        @keyframes twinkle {
+            0%,100% { opacity: var(--o,0.5); transform: scale(1); }
+            50% { opacity: 0.1; transform: scale(0.6); }
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 560px;
+            animation: fadeUp 1.2s ease both;
+        }
+        @keyframes fadeUp {
+            from { opacity:0; transform: translateY(40px); }
+            to   { opacity:1; transform: translateY(0); }
+        }
+
+        .hero-eyebrow {
+            font-size: 0.7rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.8rem, 6vw, 5.5rem);
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -1px;
+            margin-bottom: 28px;
+            background: linear-gradient(135deg, #fff 30%, var(--gold-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-desc {
+            font-size: clamp(0.85rem, 1.5vw, 1rem);
+            line-height: 1.8;
+            color: var(--text-dim);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 14px 36px;
+            border: 1px solid var(--gold);
+            border-radius: 2px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            text-decoration: none;
+            background: transparent;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s;
+        }
+        .hero-btn:hover { background: var(--gold); color: var(--dark); }
+
+        .hero-visual {
+            position: absolute;
+            right: -2%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: clamp(280px, 45vw, 680px);
+            pointer-events: none;
+            animation: floatSpin 120s linear infinite;
+            opacity: 0.92;
+        }
+        @keyframes floatSpin {
+            from { transform: translateY(-50%) rotate(0deg); }
+            to   { transform: translateY(-50%) rotate(360deg); }
+        }
+
+        /* ── PLANET SECTIONS ── */
+        .planet-section {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .planet-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--grad, linear-gradient(135deg, var(--dark) 40%, rgba(30,47,57,0.6)));
+            pointer-events: none;
+        }
+
+        .planet-text {
+            position: relative;
+            padding: clamp(40px, 8vw, 100px) clamp(20px, 5vw, 80px);
+            z-index: 2;
+        }
+
+        .planet-number {
+            font-family: 'Cinzel', serif;
+            font-size: 5rem;
+            font-weight: 900;
+            color: rgba(201,168,76,0.08);
+            line-height: 1;
+            margin-bottom: -20px;
+        }
+
+        .planet-name {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 700;
+            letter-spacing: 2px;
+            line-height: 1;
+            margin-bottom: 24px;
+        }
+
+        .planet-divider {
+            width: 60px;
+            height: 2px;
+            background: var(--accent, var(--gold));
+            margin-bottom: 24px;
+        }
+
+        .planet-desc {
+            font-size: clamp(0.85rem, 1.2vw, 1rem);
+            line-height: 1.9;
+            color: var(--text-dim);
+            font-weight: 300;
+            max-width: 420px;
+        }
+
+        .planet-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            min-height: 60vh;
+        }
+
+        .planet-img-wrap {
+            position: relative;
+            width: clamp(200px, 35vw, 500px);
+            aspect-ratio: 1;
+        }
+
+        .planet-glow {
+            position: absolute;
+            inset: -20%;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--glow, rgba(100,150,255,0.15)) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .planet-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 0 40px var(--shadow, rgba(100,150,255,0.3)));
+            transition: transform 0.6s ease;
+        }
+
+        .planet-section:hover .planet-img-wrap img {
+            animation: spinSlow 20s linear infinite;
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+
+        /* Alternating layout */
+        .planet-section.reverse .planet-text { order: 2; }
+        .planet-section.reverse .planet-visual { order: 1; }
+
+        /* Planet-specific colors */
+        #terre   { --grad: linear-gradient(135deg, var(--dark) 40%, rgba(18,40,60,0.5)); --glow: rgba(50,150,255,0.2); --shadow: rgba(50,150,255,0.3); --accent: #4499ff; }
+        #mercure { --grad: linear-gradient(135deg, rgba(50,50,50,0.5), var(--dark) 60%); --glow: rgba(180,180,180,0.15); --shadow: rgba(200,200,200,0.2); --accent: #aaaaaa; }
+        #venus   { --grad: linear-gradient(135deg, var(--dark) 40%, rgba(80,40,10,0.5)); --glow: rgba(220,150,50,0.2); --shadow: rgba(220,150,50,0.3); --accent: #d4a44c; }
+        #neptune { --grad: linear-gradient(135deg, rgba(20,50,80,0.5), var(--dark) 60%); --glow: rgba(50,100,220,0.2); --shadow: rgba(50,100,220,0.3); --accent: #4466dd; }
+        #mars    { --grad: linear-gradient(135deg, var(--dark) 40%, rgba(80,40,20,0.5)); --glow: rgba(220,100,50,0.2); --shadow: rgba(220,100,50,0.3); --accent: #cc6633; }
+        #jupiter { --grad: linear-gradient(135deg, rgba(60,45,25,0.5), var(--dark) 60%); --glow: rgba(200,150,100,0.2); --shadow: rgba(200,150,100,0.3); --accent: #c8966e; }
+        #uranus  { --grad: linear-gradient(135deg, var(--dark) 40%, rgba(30,80,80,0.5)); --glow: rgba(80,200,190,0.2); --shadow: rgba(80,200,190,0.3); --accent: #50c8be; }
+        #Saturne { --grad: linear-gradient(135deg, rgba(100,80,50,0.5), var(--dark) 60%); --glow: rgba(200,170,100,0.2); --shadow: rgba(200,170,100,0.3); --accent: #c8a866; }
+        #soleil  { --grad: linear-gradient(135deg, var(--dark) 40%, rgba(100,60,0,0.5)); --glow: rgba(255,180,30,0.25); --shadow: rgba(255,180,30,0.4); --accent: #ffb820; }
+
+        /* ── FOOTER ── */
+        footer {
+            background: #04070f;
+            border-top: 1px solid rgba(201,168,76,0.15);
+            padding: clamp(30px, 5vw, 60px) 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .footer-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+        .footer-copy {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+        }
+        .footer-links { text-align: right; }
+        .footer-links a {
+            color: var(--gold);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+        .footer-links p { color: var(--text-dim); font-size: 0.75rem; margin-top: 4px; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            .hero-visual {
+                opacity: 0.18;
+                width: 90vw;
+                right: 50%;
+                transform: translateY(-50%) translateX(50%);
+            }
+            .hero-content { max-width: 100%; }
+
+            .planet-section {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+            .planet-section.reverse .planet-text { order: 1; }
+            .planet-section.reverse .planet-visual { order: 2; }
+
+            .planet-visual {
+                min-height: 40vh;
+                padding: 20px;
+            }
+            .planet-img-wrap {
+                width: clamp(160px, 55vw, 360px);
+            }
+            .planet-text { padding: 40px 24px 20px; }
+            .planet-number { font-size: 3.5rem; }
+
+            .hamburger { display: flex; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 64px; left: 0; right: 0;
+                flex-direction: column;
+                background: rgba(6,11,20,0.97);
+                backdrop-filter: blur(14px);
+                padding: 20px;
+                gap: 4px;
+                border-bottom: 1px solid rgba(201,168,76,0.2);
+            }
+            .nav-links.open { display: flex; }
+            .nav-links a { font-size: 0.85rem; padding: 12px 16px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero { padding: 90px 5% 50px; }
+            .hero-title { font-size: 2.4rem; }
+            footer { flex-direction: column; align-items: flex-start; }
+            .footer-links { text-align: left; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">☀ Système Solaire</a>
+            <button class="hamburger" id="ham" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#terre">Terre</a></li>
+                <li><a href="#mercure">Mercure</a></li>
+                <li><a href="#venus">Vénus</a></li>
+                <li><a href="#neptune">Neptune</a></li>
+                <li><a href="#mars">Mars</a></li>
+                <li><a href="#jupiter">Jupiter</a></li>
+                <li><a href="#uranus">Uranus</a></li>
+                <li><a href="#Saturne">Saturne</a></li>
+                <li><a href="#soleil">Soleil</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="stars" id="stars"></div>
+        <div class="hero-content">
+            <p class="hero-eyebrow">Exploration · Découverte · Connaissance</p>
+            <h1 class="hero-title">SYSTÈME<br>SOLAIRE</h1>
+            <p class="hero-desc">Au cœur de la Voie lactée, un astre flamboyant règne en maître : le Soleil. Autour de lui, dans une danse silencieuse, gravitent huit planètes, chacune avec ses paysages, ses atmosphères et ses mystères.</p>
+            <a href="#terre" class="hero-btn">Allons à la découverte</a>
+        </div>
+        <img src="systsol.png" class="hero-visual" alt="Système solaire">
+    </section>
+
+    <!-- PLANETS -->
+    <section class="planet-section" id="terre">
+        <div class="planet-text">
+            <div class="planet-number">01</div>
+            <h2 class="planet-name">TERRE</h2>
+            <div class="planet-divider"></div>
+            <p class="planet-desc">La Terre est notre planète et la seule connue à abriter la vie. Elle possède de l'eau liquide, une atmosphère respirable et une incroyable diversité de climats et d'écosystèmes.</p>
+        </div>
+        <div class="planet-visual">
+            <div class="planet-img-wrap">
+                <div class="planet-glow"></div>
+                <img src="Terre.png" alt="Terre">
+            </div>
+        </div>
+    </section>
+
+    <section class="planet-section reverse" id="mercure">
+        <div class="planet-text">
+            <div class="planet-number">02</div>
+            <h2 class="planet-name">MERCURE</h2>
+            <div class="planet-divider"></div>
+            <p class="planet-desc">Mercure est la planète la plus proche du Soleil. C'est une petite planète rocheuse avec une surface criblée de cratères, semblable à celle de la Lune.</p>
+        </div>
+        <div class="planet-visual">
+            <div class="planet-img-wrap">
+                <div class="planet-glow"></div>
+                <img src="mercure.png" alt="Mercure">
+            </div>
+        </div>
+    </section>
+
+    <section class="planet-section" id="venus">
+        <div class="planet-text">
+            <div class="planet-number">03</div>
+            <h2 class="planet-name">VÉNUS</h2>
+            <div class="planet-divider"></div>
+            <p class="planet-desc">Vénus est souvent appelée la « sœur jumelle de la Terre » à cause de sa taille similaire. Sa surface est très chaude et recouverte d'une atmosphère dense riche en dioxyde de carbone.</p>
+        </div>
+        <div class="planet-visual">
+            <div class="planet-img-wrap">
+                <div class="planet-glow"></div>
+                <img src="venus.png" alt="Vénus">
+            </div>
+        </div>
+    </section>
+
+    <section class="planet-section reverse" id="neptune">
+        <div class="planet-text">
+            <div class="planet-number">04</div>
+            <h2 class="planet-name">NEPTUNE</h2>
+            <div class="planet-divider"></div>
+            <p class="planet-desc">Neptune est la planète la plus éloignée du Soleil. C'est une géante glacée connue pour ses vents violents et sa couleur bleue intense due au méthane dans son atmosphère.</p>
+        </div>
+        <div class="planet-visual">
+            <div class="planet-img-wrap">
+                <div class="planet-glow"></div>
+                <img src="neptune.png" alt="Neptune">
+            </div>
+        </div>
+    </section>
+
+    <section class="planet-section" id="mars">
+        <div class="planet-text">
+            <div class="planet-number">05</div>
+            <h2 class="planet-name">MARS</h2>
+            <div class="planet-divider"></div>
+            <p class="planet-desc">Mars, surnommée la planète rouge, est connue pour sa couleur due à l'oxyde de fer. Elle possède des volcans et des canyons gigantesques et suscite un grand intérêt pour l'exploration spatiale.</p>
+        </div>
+        <div class="planet-visual">
+            <div class="planet-img-wrap">
+                <div class="planet-glow"></div>
+                <img src="mars.png" alt="Mars">
+            </div>
+        </div>
+    </section>
+
+    <section class="planet-section reverse" id="jupiter">
+        <div class="planet-text">
+            <div class="planet-number">06</div>
+            <h2 class="planet-name">JUPITER</h2>
+            <div class="planet-divider"></div>
+            <p class="planet-desc">Jupiter est la plus grande planète du Système solaire. C'est une géante gazeuse célèbre pour sa Grande Tache rouge, une tempête massive qui dure depuis des siècles.</p>
+        </div>
+        <div class="planet-visual">
+            <div class="planet-img-wrap">
+                <div class="planet-glow"></div>
+                <img src="jupiter.png" alt="Jupiter">
+            </div>
+        </div>
+    </section>
+
+    <section class="planet-section" id="uranus">
+        <div class="planet-text">
+            <div class="planet-number">07</div>
+            <h2 class="planet-name">URANUS</h2>
+            <div class="planet-divider"></div>
+            <p class="planet-desc">Uranus est une géante glacée qui se distingue par son axe de rotation presque perpendiculaire à son orbite, ce qui crée des saisons extrêmes et uniques dans le système solaire.</p>
+        </div>
+        <div class="planet-visual">
+            <div class="planet-img-wrap">
+                <div class="planet-glow"></div>
+                <img src="uranus.png" alt="Uranus">
+            </div>
+        </div>
+    </section>
+
+    <section class="planet-section reverse" id="Saturne">
+        <div class="planet-text">
+            <div class="planet-number">08</div>
+            <h2 class="planet-name">SATURNE</h2>
+            <div class="planet-divider"></div>
+            <p class="planet-desc">Saturne est une géante gazeuse réputée pour ses magnifiques anneaux composés de glace et de roches. Elle possède également de nombreux satellites naturels dont le célèbre Titan.</p>
+        </div>
+        <div class="planet-visual">
+            <div class="planet-img-wrap">
+                <div class="planet-glow"></div>
+                <img src="saturn.png" alt="Saturne">
+            </div>
+        </div>
+    </section>
+
+    <section class="planet-section" id="soleil">
+        <div class="planet-text">
+            <div class="planet-number">☀</div>
+            <h2 class="planet-name">SOLEIL</h2>
+            <div class="planet-divider"></div>
+            <p class="planet-desc">Le Soleil est notre étoile, au centre du Système solaire. Son diamètre de 1,4 million de km est environ 110 fois plus grand que celui de la Terre. Il représente à lui seul 99,9 % de toute la masse du Système solaire.</p>
+        </div>
+        <div class="planet-visual">
+            <div class="planet-img-wrap">
+                <div class="planet-glow"></div>
+                <img src="soleil.png" alt="Soleil">
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-left">
+            <div class="footer-logo">☀ SYSTÈME SOLAIRE</div>
+            <p class="footer-copy">© 2025 Tous droits réservés · Made by HAMID AMAH</p>
+        </div>
+    </footer>
+
+    <script>
+        // Stars
+        const starsEl = document.getElementById('stars');
+        for (let i = 0; i < 120; i++) {
+            const s = document.createElement('div');
+            s.className = 'star';
+            const size = Math.random() * 2 + 0.5;
+            s.style.cssText = `
+                width:${size}px; height:${size}px;
+                top:${Math.random()*100}%; left:${Math.random()*100}%;
+                --d:${(Math.random()*4+2).toFixed(1)}s;
+                --o:${(Math.random()*0.6+0.2).toFixed(2)};
+                animation-delay:${(Math.random()*5).toFixed(1)}s;
+            `;
+            starsEl.appendChild(s);
+        }
+
+        // Hamburger
+        const ham = document.getElementById('ham');
+        const nav = document.getElementById('navLinks');
+        ham.addEventListener('click', () => {
+            ham.classList.toggle('open');
+            nav.classList.toggle('open');
+        });
+        nav.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => {
+                ham.classList.remove('open');
+                nav.classList.remove('open');
+            });
+        });
+
+        // Intersection observer for subtle fade-in
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.style.opacity = '1';
+                    e.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.planet-text').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
